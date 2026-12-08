@@ -1,0 +1,20 @@
+{
+  "followup.json": {
+    "source": "paper_icwm2027/followup_results_payload.json",
+    "original_sha256": "5721889d19f61b7734499a966f1e54cd641553af467080cfbaabbe3dfce78778",
+    "release_sha256": "46ba6c2d373ef4c02e067e6ead63ead5f6260c1abd28beaa7460b40f0196dbdf",
+    "changes": "Formatting compacted; original absolute execution paths replaced by archived_run/ or archived_project/. Numerical values unchanged."
+  },
+  "mechanism.json": {
+    "source": "artifacts_v6/reports/summary.json",
+    "original_sha256": "267137bcdaf55f6937de7b76db450135206d1cd6cca755a495a136ed885e7004",
+    "release_sha256": "b1b2dae04cfcee4889bd3e28900a485ccead1e3c9bffb147e10c995a4104ed40",
+    "changes": "Formatting compacted; original absolute execution paths replaced by archived_run/ or archived_project/. Numerical values unchanged."
+  },
+  "ablations.json": {
+    "source": "ablation_v8/summary.json",
+    "original_sha256": "d506ea98ac0d7b6019780b1e925d1833f7842228675cd7d827a6f25d802669c6",
+    "release_sha256": "31c194c0ed623d63abf65103aafcf5135ab64323d2e9e167d15b00d657aa85a4",
+    "changes": "Formatting compacted; original absolute execution paths replaced by archived_run/ or archived_project/. Numerical values unchanged."
+  }
+}

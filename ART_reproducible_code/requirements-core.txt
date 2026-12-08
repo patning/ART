@@ -1,0 +1,5 @@
+# CPU checks, ART numerical fitting, simulators, and figure regeneration.
+# These direct dependencies were exercised during release packaging.
+numpy==2.0.2
+matplotlib==3.9.4
+Pillow==11.3.0

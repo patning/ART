@@ -1,0 +1,38 @@
+{
+  "model": "facebook/dinov2-small",
+  "weights_sha256": "3a697b872089933d345fd71087af86e85ff31886cf1e2654763dc1884ef2af27",
+  "hub_commit": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "transformers": "4.57.1",
+  "torch": "2.8.0+cu128",
+  "preprocessing": {
+    "_processor_class": null,
+    "image_processor_type": "BitImageProcessor",
+    "do_resize": true,
+    "size": {
+      "shortest_edge": 256
+    },
+    "resample": 3,
+    "do_center_crop": true,
+    "crop_size": {
+      "height": 224,
+      "width": 224
+    },
+    "do_rescale": true,
+    "rescale_factor": 0.00392156862745098,
+    "do_normalize": true,
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "do_convert_rgb": true
+  },
+  "feature": "CLS concatenated with fixed 4x4 adaptive-average-pooled spatial patch tokens",
+  "license": "Apache-2.0 according to model card",
+  "source": "https://huggingface.co/facebook/dinov2-small"
+}

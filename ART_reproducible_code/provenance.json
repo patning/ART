@@ -1,0 +1,307 @@
+{
+  "snapshot_date": "2026-12-06",
+  "scope": "Curated portable release derived from the current draft research tree; new runs bind to new release hashes.",
+  "original_protocols": {
+    "adaptive_transport_v6": "f7a4f088b83b7337ac92ec61a55b0fa4db18903c8d8244c2464bf6dca587efc2",
+    "robustness_v7": "024c88ea80f185401e27e513b4ca961e2281eae6607c16da697b53f940d5117b"
+  },
+  "files": {
+    "art/transport.py": {
+      "source": "adaptive_transport_v6/transport.py",
+      "original_sha256": "3b37be740dc1452460a8ac7b659c8b975d0a85d3ccd8aed3944bd051231cdd3e",
+      "adapted": true,
+      "release_sha256": "565d99401262d925dc34de34062fb059db7a0533ddb858124823c428fe5d0cd7"
+    },
+    "art/baselines.py": {
+      "source": "faithful_cwm_v5/transport.py",
+      "original_sha256": "af12dbea472e0d28ac3c7c1fad4f53dba32b876136ee55becac24fae50fe25bc",
+      "adapted": true,
+      "release_sha256": "3a137d8f919ae1319f767aad55b4486da3077322ddea1f913d493507c460a9ec"
+    },
+    "art/matched.py": {
+      "source": "revision_v4/matched_comparators.py",
+      "original_sha256": "a6b369f98ad00b8e94e4d5a5827295a2a50205d6c1302da543fe42adbc65999a",
+      "adapted": true,
+      "release_sha256": "c148082a8702dabda0fa154adc506af22d572f55b107c4f821a09b6f5e18a7d9"
+    },
+    "art/spectral.py": {
+      "source": "visual_state_v3/uncertainty.py",
+      "original_sha256": "c2e7ef8d0c77adb2314357491cbcc872bfa7690431850445b90452890d97049e",
+      "adapted": true,
+      "release_sha256": "2b8c0a9676657dbbd89c4720f96c266ff90422ddb5da581deab6d3632bee0587"
+    },
+    "art/statistics.py": {
+      "source": "adaptive_transport_v6/statistics.py",
+      "original_sha256": "7d7b84cae881fcef76cd692e9d286d0d9fd896ce3e193fa63f7941da8c0bc2e2",
+      "adapted": true,
+      "release_sha256": "f78b60376f226553e7eeb409e7852dfdc6b6ab88e2377f84b780b551b5b4fc39"
+    },
+    "art/models.py": {
+      "source": "faithful_cwm_v5/models.py",
+      "original_sha256": "b5c776ed263d43c51914dfbc56d4d8d2549aac3e28ae512c147afe1d19fd996b",
+      "adapted": true,
+      "release_sha256": "74b41394c31cd563e157113bb4b93303b4764fe7a1c7730e1e5c100d9dbc5fbe"
+    },
+    "art/visual.py": {
+      "source": "visual_precision_v2/visual.py",
+      "original_sha256": "99dfc6e491dcf960dce0515d45be45eea306da41f7cc01e3201a602275977ce1",
+      "adapted": true,
+      "selected_symbols": [
+        "render",
+        "Encoder"
+      ],
+      "release_sha256": "f996e8e06ff601a7304b417b06d63dc11bf0b848b3b7cd3fda43692c6073ad61"
+    },
+    "experiments/mechanism/protocol_plan.json": {
+      "source": "adaptive_transport_v6/protocol_plan.json",
+      "original_sha256": "5f7cebc54b499deec86e97fd12facaf512ffd2fdb35492ed0e80c6b5b7a6c590",
+      "adapted": false,
+      "release_sha256": "5f7cebc54b499deec86e97fd12facaf512ffd2fdb35492ed0e80c6b5b7a6c590"
+    },
+    "experiments/mechanism/data.py": {
+      "source": "adaptive_transport_v6/data.py",
+      "original_sha256": "762073af0e54f80444746df2dba46c18314d70d3b8e3a7bef5256dec763e4ce3",
+      "adapted": false,
+      "release_sha256": "762073af0e54f80444746df2dba46c18314d70d3b8e3a7bef5256dec763e4ce3"
+    },
+    "experiments/mechanism/runner.py": {
+      "source": "adaptive_transport_v6/runner.py",
+      "original_sha256": "b2d90437abc1d4a2b2cb8f25a5e852dbe47efab0a33ed1bbcbd468c352fac1a7",
+      "adapted": true,
+      "release_sha256": "790980f8d1fe871600021f8f955bf1cac8f81f415714b7f52e43206d309b339a"
+    },
+    "experiments/mechanism/analyze.py": {
+      "source": "adaptive_transport_v6/analyze.py",
+      "original_sha256": "8bc014434f28960a72c328fefee055458bb13583c5f7017db252971cf3ec8c85",
+      "adapted": true,
+      "release_sha256": "597c04d3206a92552a682e0ea4eba11849d07e5995561eec2153a7e3548bf23c"
+    },
+    "experiments/mechanism/runtime.py": {
+      "source": "adaptive_transport_v6/runtime.py",
+      "original_sha256": "ecd8a15233754ece8a438dd87e3e856171c946d093cb67acd90f4d24bdde27e5",
+      "adapted": true,
+      "release_sha256": "b992c47125cc62aa45d098d4323913a1cbdf36705d1cf75d21ce85318f2f4b76"
+    },
+    "experiments/appearance/protocol_plan.json": {
+      "source": "robustness_v7/protocol_plan.json",
+      "original_sha256": "c767245df605147ec279722efc4b67245b1c36c90a1108cef95a6ce14f71539c",
+      "adapted": false,
+      "release_sha256": "c767245df605147ec279722efc4b67245b1c36c90a1108cef95a6ce14f71539c"
+    },
+    "experiments/appearance/data.py": {
+      "source": "robustness_v7/data.py",
+      "original_sha256": "820154dac4438d6f5d9a37bd1940b8b1ff9065eda00a3c61f99f4b8d8b9c1b28",
+      "adapted": false,
+      "release_sha256": "820154dac4438d6f5d9a37bd1940b8b1ff9065eda00a3c61f99f4b8d8b9c1b28"
+    },
+    "experiments/appearance/runner.py": {
+      "source": "robustness_v7/runner.py",
+      "original_sha256": "1aa27e4c9a00a49f88cec82b0aa5cc74c3f8a0423ec12331ef883d6d394278f8",
+      "adapted": true,
+      "release_sha256": "74c65c9b6b51b4b7cafd5f8eaf2013d89cd32f00e3c9bb5936074726d760ac4a"
+    },
+    "experiments/appearance/analyze.py": {
+      "source": "robustness_v7/analyze.py",
+      "original_sha256": "485e82edcc826e513d0b8fc26e20c63590a98c6d0382a33736cd15d26da96c1d",
+      "adapted": true,
+      "release_sha256": "a0ab925a601934cf9bbb9c3b214789a976093375e2fedfcf0a946d3b95b44c3c"
+    },
+    "experiments/appearance/calibration.py": {
+      "source": "robustness_v7/calibration.py",
+      "original_sha256": "214c9440bf3b5d5373e348eb9de468690b259d33b43424bbdc2913a5ccef1388",
+      "adapted": true,
+      "release_sha256": "0b3ece9c9ad3cbdae18c7798301e8e64f247235261c5d355142eeb4f3130168c"
+    },
+    "experiments/appearance/stress.py": {
+      "source": "robustness_v7/stress.py",
+      "original_sha256": "ce580bd6730d5f4236484b1508f793543726b231412bb03ecb97fa8e5f3f7f63",
+      "adapted": true,
+      "release_sha256": "9a2c75ad0fdeea33bd8eb95484cfbda8f3d9691f829506aa7ca52926c08e6457"
+    },
+    "experiments/appearance/paired_appearance.py": {
+      "source": "robustness_v7/paired_appearance.py",
+      "original_sha256": "3c77e65747258f95bbdfbd5d4870134665ca4be7f70da170bbc204f7e9078a21",
+      "adapted": true,
+      "release_sha256": "028d74fa20a0cf60a8e9806a5ed1e4dac9f7d8d1a4167de395311c034e1d2fac"
+    },
+    "experiments/appearance/runtime.py": {
+      "source": "robustness_v7/runtime.py",
+      "original_sha256": "8f2d17c748cfca2ddf6104dae80b30003bb69d5e80e838d89fdf3c83e616e5fd",
+      "adapted": true,
+      "release_sha256": "e8e2c1039a2b8bc32cb81aa973582c03234d1e21d7e413aaff7b71713abb734b"
+    },
+    "experiments/ablations.py": {
+      "source": "ablation_v8/run.py",
+      "original_sha256": "4bdf30c79038a511aabc7c8cdfaeabeb13a59aaab92923d95104d1187ae31581",
+      "adapted": true,
+      "release_sha256": "6ac9ca41068e6a418d699b0151cf3afad238c3b7af44a19f84639b962f945ab5"
+    },
+    "configs/ablation_protocol.txt": {
+      "source": "ablation_v8/protocol.txt",
+      "original_sha256": "46d7f9a164160da7d4ccc9875e1dcdbe1d4f90762759e9401753cc5a7ba5d212",
+      "adapted": false,
+      "release_sha256": "46d7f9a164160da7d4ccc9875e1dcdbe1d4f90762759e9401753cc5a7ba5d212"
+    },
+    "tests/mechanism_fixtures.py": {
+      "source": "adaptive_transport_v6/test_transport.py",
+      "original_sha256": "073fb40b762c27ab7c62793e056dcfa90581f0952f9eb8b48013df7f6572aefe",
+      "adapted": true,
+      "release_sha256": "0a6ec391dd792b8321fcc1f86d04aae2f48f4c4476459153aa0ae7e4bb52e3b2"
+    },
+    "tests/calibration_fixtures.py": {
+      "source": "robustness_v7/test_calibration.py",
+      "original_sha256": "aa4430cd45f64d7b45c0103d0676b54911fc1a5e43f0a4500504fa2e19b7ad90",
+      "adapted": true,
+      "release_sha256": "5588e762e3c154036f750e3ce622c587c6101d02b734e21392f4d4ae50c1c3ae"
+    },
+    "plotting/ablation_budget.py": {
+      "source": "paper_icwm2027/render_ablation_budget_main2.py",
+      "original_sha256": "0e7c21e78ef44848e7016d2c62a84131d413341810a2301b04edf1ce0f330c33",
+      "adapted": true,
+      "release_sha256": "09aa0e5560fb8315b3443b250b105db402842748cdec09aea23a82ac2056d404"
+    },
+    "plotting/appearance.py": {
+      "source": "paper_icwm2027/render_appearance_main2.py",
+      "original_sha256": "5738063705871fa9bbfc3a849338e54b84a0d20090d9c24a33e70f6eb21b9973",
+      "adapted": true,
+      "release_sha256": "7942a10a7580f124dfe27ba476e245b19db232b3dd4c73b58108035fe35ee645"
+    },
+    "plotting/components.py": {
+      "source": "paper_icwm2027/render_components_main2.py",
+      "original_sha256": "02341db77101945eaf97575231a5ec81c7b4731377716d75d37301d353863590",
+      "adapted": true,
+      "release_sha256": "aab7642b803e53a8fbc34edeb5719bd6e322c863b9e0b42e978439bf68966234"
+    },
+    "plotting/calibration.py": {
+      "source": "paper_icwm2027/render_calibration_main2.py",
+      "original_sha256": "7ee361fa4a7300b04c05af765ff67da7d7d1e36b0b63de9c6d4ab50adafc0486",
+      "adapted": true,
+      "release_sha256": "df2358fafe822fca958fbceea4f64103a42c48be5e8d7b1a35643d4b70d62944"
+    },
+    "plotting/grid_and_samples.py": {
+      "source": "paper_icwm2027/render_grid_resolution_main2.py",
+      "original_sha256": "2902daa2588f2b780253c81a153d7a4d583ab539ef490fbd0c5e700316e9aa44",
+      "adapted": true,
+      "release_sha256": "3c9e6a7aeae0c4247aed1bd0289fa4e5924194b13eccc8754cd1b963c8bad550"
+    },
+    "plotting/diagnostics.py": {
+      "source": "paper_icwm2027/render_paper_figures.py",
+      "original_sha256": "82893774c970c7f0ef005121e1d08f4f4a089e3e47f71f8158a731dae06b2bb3",
+      "adapted": true,
+      "selected_symbols": [
+        "save",
+        "covariance_geometry",
+        "selection",
+        "fallback"
+      ],
+      "release_sha256": "8043098d71ebacd3f9fd98bf838efaa4ee05163a1f28baa0848ba3b66cd1ad39"
+    },
+    "plotting/additional.py": {
+      "source": "figure_revision/render_additional_results.py",
+      "original_sha256": "245f97373b23606e223eab3b6f89c64ca2aae0552308182fad5014928a089829",
+      "adapted": true,
+      "release_sha256": "0e8b8deb795e71c49c4e481ce07426471fd65e89ac4d40110b92c6350bc3b487"
+    },
+    "plotting/followup_intervals.py": {
+      "source": "paper_icwm2027/render_followup_art_cwm.py",
+      "original_sha256": "22d16c21892afe74dae14727bdcd8edd8b7600562f7891d82980296f5c85a832",
+      "adapted": true,
+      "release_sha256": "d9626f4c0d69f28e480dfb34db109c3e5b59f83b5f511a319fea221700902de7"
+    },
+    "plotting/mechanism_pairs.py": {
+      "source": "robustness_v7/finish.py",
+      "original_sha256": "20f84e8b10953b0ded76b0b44b947935d98b5cfa9aac44364954b751abaf9f76",
+      "adapted": true,
+      "selected_symbols": [
+        "current_figure",
+        "REGIMES"
+      ],
+      "presentation_source": "paper_icwm2027/render_original_art_cwm.py",
+      "release_sha256": "b5809944af1bcf32e64f9e432f436b2a025d1ad27429e5c6aedf00e80ba498bb"
+    },
+    "tests/gpu_models.py": {
+      "source": "faithful_cwm_v5/tests_models.py",
+      "original_sha256": "51c7535ec1a59e7f2734b9bd6abb5ebae5bf91a9c01798a635546367229779c5",
+      "adapted": true,
+      "release_sha256": "4a6d2d19ae5ff960799b91cda71554a47106d568559d5fb08651b6c2eecd94fc"
+    },
+    "third_party/pos_embed.py": {
+      "source": "faithful_cwm_v5/vendor/official_cwm/dependency_reference/stable_pretraining/stable_pretraining/backbone/pos_embed.py",
+      "original_sha256": "9e13b5d124b2f389eb84be5a638cb54edc3e24b2bbaab19c38c01c85ab2add26",
+      "adapted": false,
+      "release_sha256": "9e13b5d124b2f389eb84be5a638cb54edc3e24b2bbaab19c38c01c85ab2add26"
+    },
+    "tests/test_stress.py": {
+      "source": "robustness_v7/test_stress.py",
+      "original_sha256": "f05099279642ab3691ca56f43d8bfea108d3546ccac852593a6234a445e55123",
+      "adapted": true,
+      "omitted": "Original cluster-launcher test; numerical and checkpoint tests retained.",
+      "release_sha256": "8f27cab360f8ce60c6eea5f194ad149ca874caf887dc89aaa52fe55676e11c85"
+    },
+    "docs/model_notes.txt": {
+      "source": "faithful_cwm_v5/model_notes.txt",
+      "original_sha256": "ce35196df31a095cef08897bcdded6e093d7280e005fd0660aeab18e88f6df2d",
+      "adapted": true,
+      "release_sha256": "2dd7198d4967c982cd0caeef509e907a290e6da35dc41245fb2c7a693b86f193"
+    },
+    "configs/encoder_reference.json": {
+      "source": "artifacts_v3/reports/encoder.json",
+      "original_sha256": "309f4d54e3a7048bf7205bacbedc7f68a0d45f9c8239eca41797bb9af6a8c4a3",
+      "adapted": true,
+      "release_sha256": "223d62adf4cad112cd1abe98da9ddd77d3f7e92f12fabbe23f96c28f98b45afc"
+    },
+    "third_party/CWM_LICENSE": {
+      "source": "faithful_cwm_v5/vendor/official_cwm/LICENSE",
+      "original_sha256": "02d370407395028c4b8f7ee5b89c9d1682691ee1001bd045b1710b4e139260bc",
+      "adapted": false,
+      "release_sha256": "02d370407395028c4b8f7ee5b89c9d1682691ee1001bd045b1710b4e139260bc"
+    },
+    "third_party/CWM_SHA256SUMS": {
+      "source": "faithful_cwm_v5/vendor/official_cwm/SHA256SUMS",
+      "original_sha256": "d4844940e0c528ee309d1dc740fca338dc5a262cae2e63566387da3bd1866b07",
+      "adapted": false,
+      "release_sha256": "d4844940e0c528ee309d1dc740fca338dc5a262cae2e63566387da3bd1866b07"
+    },
+    "third_party/STABLE_PRETRAINING_LICENSE": {
+      "source": "faithful_cwm_v5/vendor/official_cwm/dependency_reference/stable_pretraining/LICENSE",
+      "original_sha256": "8fa02eaa4e67a5455e8ab9268b29e0c283d4b4a5ae239f88282c00392f373bfd",
+      "adapted": false,
+      "release_sha256": "8fa02eaa4e67a5455e8ab9268b29e0c283d4b4a5ae239f88282c00392f373bfd"
+    },
+    "third_party/STABLE_PRETRAINING_SHA256SUMS": {
+      "source": "faithful_cwm_v5/vendor/official_cwm/dependency_reference/stable_pretraining/SHA256SUMS",
+      "original_sha256": "2f306b24644dd9a1e0dbfb5f27082f8e0b9a63b9e7eef6227aea8b75971f8af2",
+      "adapted": false,
+      "release_sha256": "2f306b24644dd9a1e0dbfb5f27082f8e0b9a63b9e7eef6227aea8b75971f8af2"
+    }
+  },
+  "generated_files": [
+    ".gitignore",
+    "CITATION.cff",
+    "README.md",
+    "THIRD_PARTY_NOTICES.txt",
+    "art/__init__.py",
+    "docs/REPRODUCTION.md",
+    "experiments/__init__.py",
+    "experiments/appearance/__init__.py",
+    "experiments/export_results.py",
+    "experiments/mechanism/__init__.py",
+    "experiments/reproduce.py",
+    "plotting/__init__.py",
+    "plotting/make_all.py",
+    "plotting/paths.py",
+    "requirements-core.txt",
+    "requirements-visual.txt",
+    "tests/__init__.py",
+    "tests/test_core.py",
+    "third_party/upstream.json"
+  ],
+  "adaptations": [
+    "Reorganized retained modules under art/, experiments/, plotting/, and tests/.",
+    "Replaced cluster-only execution paths and launchers with local output roots and explicit staged commands.",
+    "Kept mathematical fitting functions and simulator functions unchanged; model source-identity paths and CUDA error text were adapted.",
+    "Pinned DINOv2 downloads to the archived Hugging Face commit; kept the original weight fingerprint check.",
+    "Created fresh release protocols and retained source/input/checkpoint validation; original protocol hashes are historical provenance only.",
+    "Packaged exact numerical summaries with inert archival paths; consolidated the current plotting sources."
+  ]
+}

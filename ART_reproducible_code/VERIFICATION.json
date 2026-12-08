@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-06",
+  "status": "passed_with_documented_GPU_validation_limits",
+  "clean_copy_outside_original_workspace": true,
+  "environment": {
+    "platform": "Darwin",
+    "python": "3.9.13",
+    "numpy": "2.0.2",
+    "matplotlib": "3.9.4",
+    "Pillow": "11.3.0"
+  },
+  "cpu_tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": 12,
+    "failed": 0,
+    "includes": [
+      "independent mechanism and factual-selection fixtures",
+      "nominal calibration alias and infeasibility",
+      "paired bootstrap",
+      "generator moments and analytic loss",
+      "public-fit-before-scoring barrier",
+      "checkpoint resumption and corruption rejection"
+    ]
+  },
+  "stress_smoke": {
+    "command": "python -m experiments.reproduce stress --smoke --run",
+    "completed_fits": 4,
+    "expected_fits": 4,
+    "summary_status": "complete"
+  },
+  "plot_regeneration": {
+    "command": "python -m plotting.make_all",
+    "generated_figures": 15,
+    "status": "complete",
+    "output_sha256": {
+      "art_appearance_paired_main2.pdf": "b732da39e22dfede48a831bbef3e9cf1463195ea92843b193815e68f1c3ca36e",
+      "art_ablation_budget_main2.pdf": "0a3a84865ed6d9b22f7cc122b94fa4a6d278c7f4ba369ee2ec594f57faf73259",
+      "art_components_compact_main2.pdf": "263c8e95f2bfcee262c0dea45c8fb9645f9b0dcbee3ffc5855e58e59877a84c7",
+      "art_calibration_response_main2.pdf": "15dde20c870ae89b0c005a4df11ce1c6d84c0bb1c23ebf624bc34f173ac250bc",
+      "art_grid_resolution_main2.pdf": "5fe83576c0f4d785a1840588b5df6c24c542c369681ebefef58534a93f062f34",
+      "art_sample_anisotropy_main2.pdf": "138cc2ec9e900da4bffd2d20f06b2bcdfa6aebceacbb7917dd847cb0405e0611",
+      "art_component_effects_v8.pdf": "cb46fabb70db97ad68c24d5fc38e246dc00eea2d6d0e3b6b8329fe9a984fdbbe",
+      "art_validation_budget_v8.pdf": "911b84976b74a5e400290b3ec501f5bdb88c808c89132ec0b912ae57e5ca3d61",
+      "art_planning_followup_v7.pdf": "d2d3f87de7bb0eab7c6edd0ef8457c7ffe159e861e6dee3643c31bb71ee1c8cf",
+      "art_covariance_geometry.pdf": "2102d34f27edab1bae0cf0a3950dd080a7a0de03e5471c61aa2531c05f549233",
+      "art_selection_branches.pdf": "ce7b3f5714bc0c1e9a0108b58e9517865f61116274fe7857f57a57ea57fa723d",
+      "art_fallback_tradeoff.pdf": "fe20f86586232fd99fd494e8b71a3ba842ee879adfd5b967784128152d61160f",
+      "visual_intervals_v7.pdf": "4c8b4ad7be655d8554a97459425194b5ea44e7f5a7c762dd88382f46677c9c7d",
+      "stress_winding_v7.pdf": "46067a652c85f07215aacc8e50ec2fc431c5a3c145390468c2ca83ffc656c25e",
+      "current_paired_effects.pdf": "2a27be6b918a0b0c09615eaa8624853dd591be639fb0f1e4ce1a3187ff44a168"
+    }
+  },
+  "fresh_protocol_checks": {
+    "both_studies_accept_full_and_smoke_protocols": true,
+    "prepare_idempotent": true,
+    "full_pipeline_commands": 219
+  },
+  "source_checks": {
+    "both_experiment_plans_byte_identical": true,
+    "ART_baseline_matched_and_both_simulator_functions_AST_identical": true,
+    "all_published_numeric_and_boolean_values_preserved": 344111,
+    "retained_sources_have_original_and_release_SHA256": true
+  },
+  "not_run": [
+    "CUDA neural model architecture/resume tests",
+    "70 full-budget visual fits",
+    "full visual bootstrap reanalysis",
+    "full 30-dataset calibration and ablation studies",
+    "full 400-fit stress study",
+    "installation and execution of the full GPU dependency environment"
+  ],
+  "scope": "Local packaging validation. No arXiv or GitHub upload was performed. Published plot regeneration is distinct from fresh scientific reproduction."
+}

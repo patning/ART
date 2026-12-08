@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "study": "adaptive_transport_v6",
+  "primary_regimes": [
+    "rotating",
+    "additive"
+  ],
+  "primary_seeds": {
+    "rotating": [
+      61000,
+      61001,
+      61002,
+      61003,
+      61004,
+      61005,
+      61006,
+      61007,
+      61008,
+      61009
+    ],
+    "additive": [
+      62000,
+      62001,
+      62002,
+      62003,
+      62004,
+      62005,
+      62006,
+      62007,
+      62008,
+      62009
+    ]
+  },
+  "control_seeds": {
+    "gain": [
+      63000,
+      63001,
+      63002,
+      63003,
+      63004
+    ],
+    "isotropic": [
+      64000,
+      64001,
+      64002,
+      64003,
+      64004
+    ]
+  },
+  "smoke_seeds": {
+    "rotating": [
+      69900
+    ],
+    "additive": [
+      69901
+    ],
+    "gain": [
+      69902
+    ],
+    "isotropic": [
+      69903
+    ]
+  },
+  "budgets": {
+    "grid_size": 33,
+    "mean_events": 15776,
+    "covariance_per_configuration": 128,
+    "validation_events": 5000,
+    "test_events": 2048,
+    "alternatives": 16,
+    "probe_train_labels": 5000,
+    "probe_selection_labels": 500,
+    "probe_noise_labels": 500,
+    "predictor_validation_events": 2000
+  },
+  "smoke_budgets": {
+    "grid_size": 9,
+    "mean_events": 192,
+    "covariance_per_configuration": 12,
+    "validation_events": 240,
+    "test_events": 32,
+    "alternatives": 4,
+    "probe_train_labels": 128,
+    "probe_selection_labels": 24,
+    "probe_noise_labels": 24,
+    "predictor_validation_events": 96
+  },
+  "predictor": {
+    "hidden": [
+      1024,
+      1024
+    ],
+    "steps": 20000,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.3,
+    "validation_interval": 100,
+    "checkpoint_interval": 1000
+  },
+  "readout": {
+    "hidden": [
+      1024,
+      1024,
+      1024
+    ],
+    "steps": 30000,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "validation_interval": 500,
+    "checkpoint_interval": 1000
+  },
+  "smoke_training": {
+    "steps": 20,
+    "validation_interval": 10,
+    "checkpoint_interval": 10,
+    "batch_size": 32
+  },
+  "encoder_weight_sha256": "3a697b872089933d345fd71087af86e85ff31886cf1e2654763dc1884ef2af27",
+  "official_commit": "5c84bba92b2ff19d41175070a61238fa1396d10d",
+  "transport": {
+    "bootstrap": 100,
+    "L": 2.0
+  },
+  "conditions": [
+    "q_only",
+    "joint",
+    "u_only"
+  ],
+  "primary_condition": "q_only",
+  "feature_ucst": "A4 Option 2: physical-readout primary; feature UCST deferred because the high-dimensional frame and calibration are not identified by this experiment.",
+  "validation_split": "Four disjoint consecutive event sets: 500 select readout; 500 calibrate readout bias/N; 2000 select predictor; final 2000 select covariance model. Per-action covariance validation uses the first min-count observations of each action, chosen without outcomes. No counterfactual selection or regime labels. This split differs from v5 and is shared by every v6 method.",
+  "calibration": "Original auxiliary state-LS propagated source-noise B proxy, used only in K, is transferred to the fixed neural mean. N is factual held-out readout error covariance. Neither is claimed to be the neural mean's true conditional uncertainty.",
+  "history": "Two rendered source frames; the unobserved previous action is explicitly zero-padded and the current token contains all three observed action coordinates (u_x,u_y,q).",
+  "gain_regime": "Q(q)=I, g(q)=exp(0.3q); preserved nominal UCST is misspecified; new adaptive rule can retain factual gain without a regime label.",
+  "negative_control": "Isotropic covariance with a latent action-dependent rotating coupling; the guard receives no regime label or true eigengap.",
+  "staging": "Run all 30 fresh datasets and all secondary evaluations regardless of performance. Technical validity means finite outputs, complete scheduled training, identity checks and disjoint information boundaries; no advantage or R2 threshold. Smoke datasets are excluded from confirmation. Factual selection is frozen before fresh test counterfactual scoring.",
+  "statistics": {
+    "primary_replicates": 100000,
+    "primary_rng_seeds": [
+      96101,
+      196101
+    ],
+    "secondary_replicates": 50000,
+    "control_rng_seeds": [
+      96102
+    ],
+    "secondary_rng_seeds": [
+      96103
+    ],
+    "minimum_datasets": 5,
+    "chunk_size": 2048,
+    "batch_size": 64
+  },
+  "planning": {
+    "success_radius": 0.05,
+    "candidate_count": 16,
+    "goal": "Coasting endpoint plus an independent uniform feasible force displacement; public and identical across planners.",
+    "uninformed_oracle": "Minimize expected squared goal distance including action-dependent variance, without realized disturbance or factual endpoint.",
+    "realized_oracle": "Within the same candidate set only; privileged upper bound."
+  },
+  "decision_rules": {
+    "primary_method": "adaptive_transport, selected exclusively from disjoint factual covariance validation.",
+    "primary_scope": "Rotating q_only is the primary advantage endpoint. Additive, gain and isotropic q_only are prespecified robustness endpoints. Rotating/additive have 10 independent datasets and two 100000-draw RNG streams, gain/isotropic have five datasets and one 50000-draw stream.",
+    "cwm_superiority": "Require a positive lower endpoint for comparator-minus-adaptive pooled NMSE in the Bonferroni simultaneous 95% strong_matched family, in every declared RNG stream for that regime.",
+    "strong_matched_superiority": "Require the same criterion against each of the 12 fixed strong comparators, separately for each regime. Report every comparator regardless of outcome.",
+    "revision_improvement": "A positive simultaneous interval against uncertainty_raw supports improvement over fixed UCST only. It does not imply superiority over CWM or the other competitors.",
+    "consistency": "At least 8 of 10 rotating dataset NMSE differences must favor adaptive over CWM for a go conclusion. Report counts in every regime; repeated queries are not independent datasets.",
+    "control_noncatastrophe": "In each of additive, gain and isotropic, require the upper paired pointwise 95% bound for adaptive pooled NMSE / CWM pooled NMSE - 1 to be at most 10%, in every declared RNG stream. This is a separate per-regime descriptive decision criterion, not joint simultaneous noninferiority or a universal no-harm guarantee.",
+    "strong_go": "Rotating CWM superiority and 8/10 consistency, all three control noncatastrophe criteria, and superiority to each of the 12 fixed strong comparators in rotating all hold. Restrict claims to this tested protocol.",
+    "narrow_go": "Rotating CWM superiority and 8/10 consistency plus all three control noncatastrophe criteria hold, but not all strong rotating rivals are beaten. State CWM improvement without general method superiority.",
+    "revise": "If neither go rule holds, report regime-specific benefits, ties and failures and avoid a broad improvement claim.",
+    "multiplicity_scope": "Each family/metric/regime/condition separately. No joint cross-regime 95% claim. Also report all deployable-versus-CWM comparisons in their own fixed family.",
+    "null_and_harm": "Report null and harmful results. Failure to detect harm is not equivalence, noninferiority, optimality, or a universal no-harm guarantee.",
+    "stopping": "Complete all 30 datasets and all secondary evaluations regardless of comparative performance. No model changes or selective extension follow from fresh counterfactual scores."
+  },
+  "primary_method": "adaptive_transport",
+  "strong_matched": [
+    "cwm",
+    "uncertainty_raw",
+    "uncertainty_guarded",
+    "calibrated_known_command_pooled",
+    "calibrated_known_command_unpooled",
+    "calibrated_spectral_unpooled",
+    "calibrated_scale",
+    "calibrated_identity_pooled",
+    "calibrated_identity_unpooled",
+    "calibrated_ot_pooled",
+    "calibrated_ot_unpooled",
+    "trace_spectral_pooled"
+  ]
+}

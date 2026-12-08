@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using this code."
+title: "Adaptive Residual Transport for Counterfactual World Models"
+type: software
+authors:
+  - family-names: Ning
+    given-names: Ning
+version: "0.1.0"
+date-released: "2026-12-06"
+abstract: "Factual-only adaptive residual transport, matched CWM comparisons, and reproduction scripts for the accompanying manuscript."

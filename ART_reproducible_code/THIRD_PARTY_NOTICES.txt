@@ -1,0 +1,35 @@
+Third-party source attribution
+=============================
+
+art/models.py ports predictor/readout primitives and normalization from:
+
+Counterfactual World Models
+https://github.com/galilai-group/counterfactual-WM
+Commit: 5c84bba92b2ff19d41175070a61238fa1396d10d
+MIT license: third_party/CWM_LICENSE
+
+stable-pretraining
+https://github.com/galilai-group/stable-pretraining
+Commit: ab836bf699a2be712dfcf980a5eb70d36391e876
+MIT license: third_party/STABLE_PRETRAINING_LICENSE
+
+third_party/pos_embed.py is an unmodified reference file from the pinned
+stable-pretraining commit, retained for the independent GPU model test.
+The original checksum ledgers are retained as upstream provenance records;
+they list the original reference snapshot, not the contents of this release.
+Neither complete upstream package is required at runtime. See
+docs/model_notes.txt for the port's architecture, normalization and adaptations.
+
+The visual experiments download facebook/dinov2-small from Hugging Face at
+revision ed25f3a31f01632728cabb09d1542f84ab7b0056. Model weights are not bundled.
+The archived model metadata identifies its license as Apache-2.0 and records
+the model card at https://huggingface.co/facebook/dinov2-small. The runner
+checks the weights' SHA-256 fingerprint before producing visual features.
+
+The ART experiments use a matched adaptation of the published CWM correction
+on this manuscript's controlled renderer. They are not a reproduction of all
+simulators, encoders, or results in the original CWM paper.
+
+No repository-wide license for the original ART code was present in the
+research workspace. This package preserves applicable third-party licenses
+and does not assign a new license to the author's original work.

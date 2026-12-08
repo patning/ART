@@ -1,0 +1,8 @@
+-r requirements-core.txt
+# CUDA execution is required by the neural training and inference entry points.
+# Torch and Transformers match the archived encoder metadata; torchvision is
+# the matching Torch companion. This complete environment was not installed
+# or exercised during packaging; see VERIFICATION.json.
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.57.1

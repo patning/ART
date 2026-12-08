@@ -1,0 +1,123 @@
+Faithful CWM v5 model implementation
+==================================
+
+Provenance
+----------
+The model and preprocessing port follows the official CWM repository at commit
+5c84bba92b2ff19d41175070a61238fa1396d10d, and its stable-pretraining dependency
+at ab836bf699a2be712dfcf980a5eb70d36391e876. Upstream commit identifiers, checksum ledgers and MIT license notices are
+preserved in third_party/. The full upstream repositories are not required
+by this self-contained port. See THIRD_PARTY_NOTICES.txt for source URLs. models.py imports
+only PyTorch and NumPy, not stable-pretraining, Lightning, or downloaded modules.
+
+Architecture
+------------
+HistoryPredictor matches the official parameterization: a linear projection of
+each feature/action token; reversed, interleaved sinusoidal positional encoding;
+two pre-LayerNorm attention blocks of width 1024, four heads, Q/K/V bias, standard
+scaled dot-product attention, MLP ratio one with exact GELU, and a final linear
+feature output. There is no dropout, LayerScale, stochastic depth, RoPE, QK
+normalization, causal attention mask, or cross-attention. The available tokens
+are all observed past/current tokens. Padding keys are masked. Parameter names
+match the official HistoryPredictor and its pinned default transformer blocks.
+
+For v5 the default feature dimension is 6528; context length is two; action
+dimension is three, including q. Every action for every history token must be
+provided explicitly. Only the current token's action is replaced by a query.
+The explicit token interface replaces the official implementation's bank/index
+lookup; it does not change the architecture. The caller must record whether the
+prior action is observed or a benchmark-defined constant in its protocol identity.
+
+Training-only normalization of predictor tokens uses current-transition feature
+and action coordinate means and SAMPLE standard deviations (correction=1),
+clamped at 1e-4. These statistics also normalize the preceding history tokens.
+The output target is (future_feature - current_feature) / s. s is ONE scalar:
+sqrt(mean_j sample_variance_i(displacement_ij)), clamped at 1e-4. The displacement
+mean is not subtracted. This is not coordinate output whitening and not the
+uncentered root mean squared displacement. Inference returns current_feature
+plus s times the model output, in original frozen-encoder feature coordinates.
+
+PhysicalReadout is the official MLP with three hidden layers of width 1024,
+ReLU activations, and a linear output of dimension two. Training-only feature
+normalization uses coordinate population standard deviations (correction=0).
+Label mean and population standard deviation follow the official NumPy float32
+implementation. All scales have floor 1e-4. Inference reverses the label scaling.
+The same fitted predictor and readout are to be shared between CWM and UCST;
+there are no method-specific feature spaces, predictive models, or readouts here.
+
+Optimization and selection
+--------------------------
+Predictor defaults: 20,000 updates, batch 256, AdamW lr=3e-4, weight_decay=0.3,
+gradient norm clip=10, and validation every 100 completed updates.
+Readout defaults: 30,000 updates, batch 256, AdamW lr=3e-4,
+weight_decay=1e-4, gradient norm clip=10, validation every 500 updates.
+AdamW includes ALL parameters, including biases and LayerNorm. The pinned
+stable-pretraining default exclude_bias_norm=False is preserved. Both use a
+per-update CosineAnnealingLR over the full fixed budget, no warmup, eta_min=0.
+The optimizer and scheduler execute in that order. Both optimize normalized
+mean squared error and select the lowest factual validation MSE over the full
+budget. There is no patience stopping or counterfactual model selection.
+
+Differences from the upstream experiment runner are deliberate and recorded:
+* The benchmark supplies factual training/validation arrays directly, with its
+  own disjoint split. The v5 experiment specifies 5000 readout fitting labels,
+  500 validation labels, and a separate reserved 500 for noise estimation.
+  models.py receives only the fitting/validation subsets; it neither splits nor
+  accesses counterfactual outcomes, reserved-noise data, or hidden disturbances.
+* The pure-PyTorch loop replaces Lightning/stable-pretraining orchestration.
+  Batches traverse seeded random permutations repeatedly without replacement
+  within each permutation. A batch may straddle permutation boundaries. This
+  matches the sampling principle but does not claim upstream bitwise batch order.
+* Validation visits its entire fixed supplied subset in input order. Upstream
+  predictor validation optionally uses a seeded permutation; MSE is unchanged
+  apart from floating-point summation order. Our accumulation uses float64.
+* Factual training/selection use float32, without AMP or TF32. Deterministic
+  algorithms are enabled by default; this is a reproducibility choice rather
+  than a claim of bitwise identity with the complete upstream trainer.
+* The official readout stacks current and future frames for each fitting
+  transition. The benchmark's prescribed endpoint-only label budget is a split
+  adaptation, documented by the data/orchestration protocol, not a new readout.
+
+Resumption and identity
+-----------------------
+Checkpoints contain schema, caller protocol/data provenance, the complete
+configuration, model architecture dimensions, SHA256 hashes of models.py and
+both vendor checksum manifests, and SHA256/shape/dtype for EVERY supplied train
+and validation array after float32 conversion. Normalizers are explicitly saved
+and checked. A mismatching existing checkpoint fails rather than being reused.
+
+The last current model, optimizer moments, cosine scheduler, completed update,
+permutation/cursor/generator state, Python/NumPy/Torch CPU/all CUDA RNG state,
+best model and its selected update, complete scheduled validation history, and
+cumulative wall time are preserved. Cumulative time includes preprocessing only
+when it falls inside the fitting loop (most preprocessing occurs before it);
+it includes prior checkpoint writes except the current atomic write itself.
+Time is not an equivalence assertion across interruptions. Torch checkpoints
+are loaded only as trusted, locally generated artifacts.
+
+The caller should install signal handlers that set a flag and supply
+stop_requested(completed_step). This callback is polled between completed
+updates, preserving optimizer consistency. A requested stop saves current state
+and raises ModelsCheckpointExit. It never adds off-schedule validation, changes
+the learning-rate schedule, or changes model selection. SIGKILL cannot save;
+resume then starts from the last periodic checkpoint. A KeyboardInterrupt inside
+an update is not checkpointed, because optimizer mutation may be partial.
+
+Checkpoint writes are atomic and fsynced before replacement; a JSON progress
+sidecar is diagnostic only. Completed checkpoints store the last optimizer state
+and the best model separately. Inference loads best weights. Incomplete fitting
+resumes last weights. Completed-checkpoint loading verifies source and optional
+caller identity. A changed implementation requires new artifacts or an explicit
+new protocol; there is no bypass flag.
+
+Portable release validation
+---------------------------
+All public neural fitting and inference APIs require CUDA. The original
+research-tree model checks were run on an NVIDIA A100 (40 GB), with PyTorch
+2.8.0+cu128. That historical execution does not validate this relocated release.
+
+The portable GPU check is tests/gpu_models.py. It verifies attention against
+explicit matrix algebra, positional encoding against the pinned upstream
+reference, exact interrupted/resumed training, scheduled checkpoint selection,
+and inference/load consistency. It has not been rerun on CUDA during packaging.
+See VERIFICATION.json for checks actually performed on this release.

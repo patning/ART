@@ -1,0 +1,42 @@
+ART component and factual-data ablations (exploratory, frozen before evaluation)
+
+Reference: Counterfactual World Models, Section 4.2, Figures 6--8,
+Appendix B.4 and Figures 12--13. CWM studies correction interface, encoder,
+factual predictor/data quality, history length, and fresh disturbance share.
+It holds readouts/physics/query anchors fixed within appropriate comparisons
+and warns that changing persistence changes the visited-state population.
+
+ART already has guard removal, fixed full geometry, map-calibration removal,
+calibration-proxy sensitivity, appearance changes, and state-space stress tests.
+The missing method-specific controls are separate gain/rotation removal,
+constant geometry with calibration retained, selection without one-SE,
+shared-error numerator removal, and factual data budgets.
+
+Run on all 30 archived v6 fitted datasets, separately in rotation (10),
+additive (10), positive gain (5), and spherical rotation (5). All three
+query conditions q_only, joint, u_only are retained. Never pool regimes.
+Freeze encoder, neural predictor, readout, calibration proxies, and test queries.
+The only external comparator is CWM; all other variants are ART ablations.
+
+Variants: ART, CWM; existing no_guard, fixed_full, no_map_calibration;
+no_gain (one-SE selection among gain degree zero candidates), no_rotation
+(one-SE among rotation degree zero candidates), constant_geometry;
+minimum_validation_score (same candidates/guard, no one-SE preference);
+no_shared_numerator (remove B only from numerator, hold geometry/denominator);
+no_readout_weighting (set N=0 in denominator only, geometry and B unchanged);
+covariance training n=16,32,64 per action (original 128), validation unchanged;
+validation n=8,16,32 per action, covariance training unchanged.
+Reduced data use independently seeded per-action permutations, nested across
+budgets. Refit the whole covariance/selection/guard procedure for each budget;
+bootstrap remains 100 and L=2. Full budget ART must reproduce archived maps
+and losses before any new result is accepted.
+
+All variant maps for a dataset are frozen before opening its private targets.
+Checkpoint each map atomically; bind inputs, source files, and protocol by hashes.
+Report every variant, including adverse results; do not retune or select a new
+method. Report pooled NMSE plus ablation-minus-ART differences with paired
+dataset bootstrap intervals (5000 draws, pointwise 95%, exploratory, no
+multiplicity-adjusted confirmation claim). Reduced budgets are residual-adapter
+data ablations, not CWM's neural-training data scaling. History, encoder, and
+fresh-share retraining are distinct studies and are not needed to isolate the
+present adapter's components. No new neural training is part of this suite.

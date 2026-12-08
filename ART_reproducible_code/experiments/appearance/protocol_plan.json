@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "study": "robustness_v7",
+  "primary_regimes": [
+    "rotating",
+    "combined",
+    "rotating_appearance",
+    "combined_appearance"
+  ],
+  "primary_seeds": {
+    "rotating": [
+      71000,
+      71001,
+      71002,
+      71003,
+      71004,
+      71005,
+      71006,
+      71007,
+      71008,
+      71009
+    ],
+    "combined": [
+      71000,
+      71001,
+      71002,
+      71003,
+      71004,
+      71005,
+      71006,
+      71007,
+      71008,
+      71009
+    ],
+    "rotating_appearance": [
+      71000,
+      71001,
+      71002,
+      71003,
+      71004,
+      71005,
+      71006,
+      71007,
+      71008,
+      71009
+    ],
+    "combined_appearance": [
+      71000,
+      71001,
+      71002,
+      71003,
+      71004,
+      71005,
+      71006,
+      71007,
+      71008,
+      71009
+    ]
+  },
+  "control_seeds": {},
+  "smoke_seeds": {
+    "rotating": [
+      79000
+    ],
+    "combined": [
+      79000
+    ],
+    "rotating_appearance": [
+      79000
+    ],
+    "combined_appearance": [
+      79000
+    ]
+  },
+  "budgets": {
+    "grid_size": 33,
+    "mean_events": 15776,
+    "covariance_per_configuration": 128,
+    "validation_events": 5000,
+    "test_events": 2048,
+    "alternatives": 16,
+    "probe_train_labels": 5000,
+    "probe_selection_labels": 500,
+    "probe_noise_labels": 500,
+    "predictor_validation_events": 2000
+  },
+  "smoke_budgets": {
+    "grid_size": 9,
+    "mean_events": 192,
+    "covariance_per_configuration": 12,
+    "validation_events": 240,
+    "test_events": 32,
+    "alternatives": 4,
+    "probe_train_labels": 128,
+    "probe_selection_labels": 24,
+    "probe_noise_labels": 24,
+    "predictor_validation_events": 96
+  },
+  "predictor": {
+    "hidden": [
+      1024,
+      1024
+    ],
+    "steps": 20000,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.3,
+    "validation_interval": 100,
+    "checkpoint_interval": 1000
+  },
+  "readout": {
+    "hidden": [
+      1024,
+      1024,
+      1024
+    ],
+    "steps": 30000,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "validation_interval": 500,
+    "checkpoint_interval": 1000
+  },
+  "smoke_training": {
+    "steps": 20,
+    "validation_interval": 10,
+    "checkpoint_interval": 10,
+    "batch_size": 32
+  },
+  "encoder_weight_sha256": "3a697b872089933d345fd71087af86e85ff31886cf1e2654763dc1884ef2af27",
+  "official_commit": "5c84bba92b2ff19d41175070a61238fa1396d10d",
+  "transport": {
+    "bootstrap": 100,
+    "L": 2.0
+  },
+  "conditions": [
+    "q_only",
+    "joint",
+    "u_only"
+  ],
+  "primary_condition": "q_only",
+  "feature_ucst": "A4 Option 2: physical-readout primary; feature UCST deferred because the high-dimensional frame and calibration are not identified by this experiment.",
+  "validation_split": "Four disjoint consecutive event sets: 500 select readout; 500 calibrate readout bias/N; 2000 select predictor; final 2000 select covariance model. Per-action covariance validation uses the first min-count observations of each action, chosen without outcomes. No counterfactual selection or regime labels. This split differs from v5 and is shared by every frozen method.",
+  "calibration": "Original auxiliary state-LS propagated source-noise B proxy, used only in K, is transferred to the fixed neural mean. N is factual held-out readout error covariance. Neither is claimed to be the neural mean's true conditional uncertainty.",
+  "history": "Two rendered source frames; the unobserved previous action is explicitly zero-padded and the current token contains all three observed action coordinates (u_x,u_y,q).",
+  "gain_regime": "Combined adds g(q)=exp(0.3q) to the existing rotating frame. The v6 method is unchanged.",
+  "negative_control": "Separate frozen state-space stress tests cover isotropy, weak anisotropy, coarse grids, and declared smoothness misspecification.",
+  "staging": "Complete old-v6 calibration diagnostics and state-space stresses first, then all 40 fresh paired visual fits and their secondary evaluations irrespective of comparative outcomes. Technical gates concern finite outputs and identity checks only.",
+  "statistics": {
+    "primary_replicates": 100000,
+    "primary_rng_seeds": [
+      97101,
+      197101
+    ],
+    "secondary_replicates": 50000,
+    "control_rng_seeds": [
+      97102
+    ],
+    "secondary_rng_seeds": [
+      97103
+    ],
+    "minimum_datasets": 5,
+    "chunk_size": 2048,
+    "batch_size": 64
+  },
+  "planning": {
+    "success_radius": 0.05,
+    "candidate_count": 16,
+    "goal": "Coasting endpoint plus an independent uniform feasible force displacement; public and identical across planners.",
+    "uninformed_oracle": "Minimize expected squared goal distance including action-dependent variance, without realized disturbance or factual endpoint.",
+    "realized_oracle": "Within the same candidate set only; privileged upper bound."
+  },
+  "decision_rules": {
+    "scope": "Per-regime and per-condition comparisons of the unchanged v6 method; ten independent seed blocks per visual setting, paired across the four settings. Never pool them as forty independent datasets.",
+    "superiority": "Report adaptive superiority over each of twelve frozen strong comparators only when its simultaneous 95% comparator-minus-adaptive NMSE interval is positive in both declared q-only bootstrap streams. Claims are separate by regime/condition, not joint across settings.",
+    "calibration": "Post-confirmation descriptive sensitivity of the frozen v6 procedure. Retain every declared cell and infeasible result; never choose a replacement calibration from test errors.",
+    "stress": "Descriptive five-replication response curves and paired guarded-minus-unguarded losses. No universal guard coverage or no-harm claim.",
+    "appearance": "Report paired same-physical-event appearance contrasts for adaptive and CWM, keeping each seed/event block intact. Results are trained-under-each-observation-model comparisons, not test-only shifts.",
+    "stopping": "Complete the frozen assignment irrespective of results. A future method change requires a separate protocol and independent confirmation."
+  },
+  "primary_method": "adaptive_transport",
+  "strong_matched": [
+    "cwm",
+    "uncertainty_raw",
+    "uncertainty_guarded",
+    "calibrated_known_command_pooled",
+    "calibrated_known_command_unpooled",
+    "calibrated_spectral_unpooled",
+    "calibrated_scale",
+    "calibrated_identity_pooled",
+    "calibrated_identity_unpooled",
+    "calibrated_ot_pooled",
+    "calibrated_ot_unpooled",
+    "trace_spectral_pooled"
+  ],
+  "paired_visual_design": {
+    "seed_blocks": 10,
+    "settings_per_block": 4,
+    "physical_rng": "Common seed and namespace across settings; only declared gain and appearance law differ.",
+    "appearance": "Persistent repeats the future appearance on previous/current frames. Independent appearance draws previous/current nuisances separately but retains identical future nuisance and latent physical events within each mechanism pair.",
+    "pairs": [
+      [
+        "rotating",
+        "rotating_appearance"
+      ],
+      [
+        "combined",
+        "combined_appearance"
+      ]
+    ],
+    "future_counterfactual": "All alternatives for an event share its factual future appearance, independent of physical disturbance and intervention."
+  },
+  "calibration_sensitivity": {
+    "B_scales": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "N_scales": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "modes": [
+      "fixed_geometry",
+      "recomputed_gamma_refit",
+      "fixed_gamma_refit"
+    ],
+    "cells_per_dataset": 36,
+    "prior_protocol_sha256": "f7a4f088b83b7337ac92ec61a55b0fa4db18903c8d8244c2464bf6dca587efc2",
+    "seeds": {
+      "rotating": [
+        61000,
+        61001,
+        61002,
+        61003,
+        61004,
+        61005,
+        61006,
+        61007,
+        61008,
+        61009
+      ],
+      "additive": [
+        62000,
+        62001,
+        62002,
+        62003,
+        62004,
+        62005,
+        62006,
+        62007,
+        62008,
+        62009
+      ],
+      "gain": [
+        63000,
+        63001,
+        63002,
+        63003,
+        63004
+      ],
+      "isotropic": [
+        64000,
+        64001,
+        64002,
+        64003,
+        64004
+      ]
+    },
+    "smoke_seeds": {
+      "rotating": [
+        69900
+      ],
+      "additive": [
+        69901
+      ],
+      "gain": [
+        69902
+      ],
+      "isotropic": [
+        69903
+      ]
+    },
+    "bootstrap": 100,
+    "smoke_bootstrap": 20,
+    "L": 2.0,
+    "conditions": [
+      "q_only",
+      "joint",
+      "u_only"
+    ],
+    "primary_condition": "q_only",
+    "classification": "Post-confirmation diagnostic; all cells reported, no tuning or new confirmed method.",
+    "fixed_geometry": "Hold selected physical map A, its matching source covariance D, original gamma, and query-specific gain-only fallback fixed. Change effective B,N only in K=(B+A D)(B+D+N)^-1; report denominator positivity/flooring and separately corrected-covariance inconsistency. This changes assumed uncertainty weighting without refitting physical geometry.",
+    "recomputed_gamma_refit": "Scale original input proxies B,N; rerun unchanged v5 maximal-feasible gamma, covariance correction/bootstrap and unchanged v6 factual validation selection among all 16 candidates.",
+    "fixed_gamma_refit": "For non-nominal cells, hold nominal gamma, scale effective B,N; reject cells whose original-sample corrected covariance is below the original floor, without rescuing by flooring or gamma changes. The check uses C-effective_B-effective_N, matching the frozen fixed-effective class. Feasible cells refit all 16 candidates and factual selection with fixed effective calibration; bootstrap flooring affects the empirical guard diagnostic only and is recorded. Nominal cells are archive aliases, with the explicit exception described below.",
+    "nominal_cells": "All modes at cB=cN=1 reuse the original fitted v6 adaptive map before refit-feasibility exclusion, including any flooring already used by that archived fit. Raw feasibility and original floor counts remain reported; a fixed-gamma nominal-alias exception is explicitly flagged if raw subtraction is below the floor. Nominal diagnostics use C-nominal_gamma*(B_input+N_input), matching the original gamma rule's arithmetic. This alias exception never repairs or relaxes feasibility for a perturbed fixed-gamma fit. No nominal alias is counted as a new method or independent empirical replication.",
+    "boundary": "Read cached factual visual features and fitted v6 predictor/readout; no training or encoder creation. Freeze all public variant maps before opening existing counterfactual evaluation targets. Reuse identical observations, means, queries and all original deployable baseline losses for every cell.",
+    "timing": "One CPU fit per non-nominal cell and one evaluation per condition; checkpoint elapsed times. No timing repeats or counterfactual-driven selection."
+  },
+  "stress": {
+    "schema_version": 1,
+    "purpose": "Descriptive identification and finite-sample robustness of the unchanged v6 adaptive transport, with public factual-only fitting and evaluator-only private diagnostics.",
+    "seeds": [
+      73000,
+      73001,
+      73002,
+      73003,
+      73004
+    ],
+    "sample_slice": {
+      "mechanisms": [
+        "rotation",
+        "gain_rotation"
+      ],
+      "anisotropy": [
+        0.0,
+        0.05,
+        0.1,
+        0.5
+      ],
+      "constant_anisotropy": [
+        0.1,
+        0.5
+      ],
+      "covariance_per_action": [
+        16,
+        64,
+        128,
+        512
+      ],
+      "grid_size": 33,
+      "validation_per_action": 128
+    },
+    "grid_slice": {
+      "mechanisms": [
+        "rotation",
+        "gain_rotation"
+      ],
+      "anisotropy": [
+        0.1,
+        0.5
+      ],
+      "grid_sizes": [
+        9,
+        17,
+        33,
+        65
+      ],
+      "fixed_per_action": 128,
+      "nominal_total_covariance": 4224,
+      "nominal_total_validation": 4224
+    },
+    "winding_slice": {
+      "mechanism": "rotation",
+      "anisotropy": [
+        0.1,
+        0.5
+      ],
+      "grid_sizes": [
+        9,
+        17,
+        33,
+        65
+      ],
+      "covariance_per_action": 128,
+      "nominal_total_validation": 4224,
+      "declared_L": [
+        13.0,
+        2.0
+      ],
+      "true_angle": "4*pi*q",
+      "true_L": 12.566370614359172,
+      "interpretation": "L=13 is a valid smoothness bound; L=2 deliberately violates the bound. G=9 aliases successive physical signs and G=17 lies at the axial Nyquist boundary. These cases are labeled separately from ordinary correctly specified tests."
+    },
+    "ordinary_geometry": {
+      "angle": "0.8*q + 0.3*sin(pi*q)",
+      "declared_L": 2.0,
+      "gain": "exp(0.3*q) in gain_rotation; 1 otherwise",
+      "action_domain": [
+        -1.0,
+        1.0
+      ]
+    },
+    "model": {
+      "spectrum": "diag(1+delta,1-delta), trace exactly 2",
+      "physical_disturbance": "Uniform radius-2 disk, scaled by sqrt(1+delta),sqrt(1-delta); bounded, centered, covariance Lambda",
+      "shared_error_covariance": [
+        [
+          0.1,
+          0.0
+        ],
+        [
+          0.0,
+          0.1
+        ]
+      ],
+      "readout_noise_covariance": [
+        [
+          0.05,
+          0.0
+        ],
+        [
+          0.0,
+          0.05
+        ]
+      ],
+      "factual_residual": "r_a = e + g_a Q_a xi + nu",
+      "target_residual": "t_b = e + g_b Q_b xi",
+      "independence": "e, xi, and nu are mutually independent. The same e and xi are shared across all alternatives of an event. Train, factual validation, and test events use independent random namespaces.",
+      "mean_model": "Zero conditional-mean-error approximation is imposed, with an exactly zero shared fitted mean. This direct residual experiment is not a learned visual predictor or a test of correlated/bias errors.",
+      "calibration": "Known B,N are supplied identically to all calibrated methods in this diagnostic. The unchanged v5 feasibility gamma still applies; no true geometry or mechanism label enters fitting."
+    },
+    "evaluation": {
+      "test_events": 1024,
+      "alternatives": 16,
+      "exclude_source": true,
+      "unique_alternatives": true,
+      "normalization": "Sum squared target prediction errors divided by sum trace(g_b^2 Lambda); denominator excludes B,N.",
+      "methods": "All 28 frozen v5 public rules plus all 4 frozen v6 adaptive rules; every rule receives identical observations, means, actions, and supplied B,N.",
+      "oracles": [
+        "oracle_known_moments",
+        "oracle_physical_transport"
+      ],
+      "analytic_risk": "Exact second-moment risks over all ordered distinct action pairs are evaluator-only diagnostics, computed after public fits are committed. They never select models or stop jobs.",
+      "guard_contrast": "Paired adaptive_no_guard minus adaptive_transport error; positive means guard helps, negative means guard hurts. Report raw path uncertainty and adaptive selected-rotation fallback separately.",
+      "inference": "Descriptive means and sample standard deviations over five independent replication seeds within each cell. No pooled superiority claim across stress cells or multiplicity-unadjusted significance claims."
+    },
+    "bootstrap": 100,
+    "budget_control": "Grid training has both fixed 128/action and nominal fixed total 4224. Balanced rectangular fitting discards the remainder: actual totals for G=9,17,33,65 are 4221,4216,4224,4160, a maximum 1.52% shortfall. Call this approximately fixed total. Grid validation uses floor(4224/G)/action in BOTH arms, so its approximate total is controlled independently of training. The sample slice uses fixed G=33 and 128 validation/action.",
+    "deduplication": "Identical actual cells across sample/grid and grid-budget arms are fitted once, retaining all panel memberships. The declared grid contains 80 distinct cells and 400 seed fits; each L comparison shares the same factual/evaluation data.",
+    "checkpointing": "Each cell/seed has a source/protocol-bound identity; committed public maps precede private scoring; all artifacts are hashed; completion is written last. Resume loads committed maps. No counterfactual-based selection or changes to frozen v6 code.",
+    "smoke": {
+      "seed": 73999,
+      "test_events": 64,
+      "bootstrap": 20,
+      "description": "Four small technical fixtures spanning constant, gain+rotation, and two winding bounds. Smoke results are excluded from scientific summaries."
+    }
+  },
+  "appearance_statistics": {
+    "replicates": 100000,
+    "rng_seeds": [
+      97104,
+      197104
+    ],
+    "chunk_size": 2048,
+    "batch_size": 64,
+    "methods": [
+      "adaptive_transport",
+      "cwm",
+      "uncertainty_raw"
+    ],
+    "contrasts": 5,
+    "condition": "q_only",
+    "simultaneous_scope": "Five paired appearance contrasts separately within each physical mechanism; not across mechanisms or settings"
+  }
+}

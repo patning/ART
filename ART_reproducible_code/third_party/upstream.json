@@ -1,0 +1,15 @@
+{
+  "cwm": {
+    "url": "https://github.com/galilai-group/counterfactual-WM",
+    "commit": "5c84bba92b2ff19d41175070a61238fa1396d10d"
+  },
+  "stable_pretraining": {
+    "url": "https://github.com/galilai-group/stable-pretraining",
+    "commit": "ab836bf699a2be712dfcf980a5eb70d36391e876"
+  },
+  "dinov2": {
+    "model": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weights_sha256": "3a697b872089933d345fd71087af86e85ff31886cf1e2654763dc1884ef2af27"
+  }
+}
