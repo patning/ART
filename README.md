@@ -103,4 +103,4 @@ prediction = target_mean + np.einsum("...ij,...j->...i", K, observed - source_me
 
 The scientific fitting code and experiment settings come from the current research tree. Paths, imports, orchestration, and run identities were adapted for this release. New runs bind to the release's own source/configuration hashes; they do not reuse the original cluster's checkpoint identities. [provenance.json](provenance.json) maps the retained code to its original sources, and [FILES.sha256](FILES.sha256) covers the release files.
 
-Applicable upstream licenses are preserved in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). A license for the original ART code has not been selected. `CITATION.cff` contains manuscript metadata; add the arXiv identifier and repository URL when they exist.
+Applicable upstream licenses are preserved in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). A license for the original ART code has not been selected. `CITATION.cff` contains manuscript metadata.
