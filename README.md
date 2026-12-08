@@ -4,6 +4,24 @@ Code accompanying **Adaptive Residual Transport for Counterfactual World Models*
 
 The folder contains the numerical method, controlled simulators, neural fitting and evaluation, experiment settings, statistical analysis, plotting code, and compact published result summaries. Historical drafts, cluster launchers, logs, cached features, trained weights, and unrelated experiments are excluded. The separate `ART_arXiv` folder contains the manuscript and its figure assets.
 
+## Overview and results
+
+![ART overview: select disturbance geometry, calibrate the factual residual, and predict the counterfactual endpoint](docs/figures/ARTChart.png)
+
+**Adaptive residual correction.** ART learns action-dependent disturbance geometry from factual data and calibrates the observed residual before transferring it to an alternative action. In the mechanism study, it reduces pooled physical normalized mean squared error (NMSE) by **56.9% under anisotropic rotation** and **34.2% under positive gain**, relative to matched after-readout CWM. Lower NMSE is better.
+
+### Appearance sensitivity
+
+![ART and CWM NMSE across ten paired seed blocks under persistent and changing appearance](docs/figures/appearance.png)
+
+Small dots show all ten paired seed blocks; large dots show pooled NMSE. Under persistent appearance, ART reduces NMSE by **60.0% for rotation** and **50.8% for gain/rotation**, with all ten blocks favoring ART. Under independently changing appearance, the reductions shrink to **0.87% and 1.44%**. The panels use different vertical scales.
+
+### Planning outcomes
+
+![Paired ART and CWM planning success and regret across the four appearance settings](docs/figures/planning.png)
+
+With the same sixteen joint-action candidates per goal, ART improves planning success by **13.5 and 12.1 percentage points** under persistent appearance, compared with **0.21 and 0.30 points** under changing appearance. Each setting pools 20,480 events across ten seed blocks. Success means reaching within 0.05 of the goal; higher success and lower regret are better. These are descriptive results from controlled planar experiments with supervised endpoint readouts.
+
 ## Quick start: CPU checks and published figures
 
 Run these commands from this folder. Python 3.11 is recommended for the visual environment; the CPU checks and plotting were also verified on Python 3.9.13. No editable package installation is needed.
