@@ -2,7 +2,7 @@
 
 Code accompanying **Adaptive Residual Transport for Counterfactual World Models**.
 
-The folder contains the numerical method, controlled simulators, neural fitting and evaluation, experiment settings, statistical analysis, plotting code, and compact published result summaries. Historical drafts, cluster launchers, logs, cached features, trained weights, and unrelated experiments are excluded. The separate `ART_arXiv` folder contains the manuscript and its figure assets.
+The folder contains the numerical method, controlled simulators, neural fitting and evaluation, experiment settings, statistical analysis, plotting code, and compact published result summaries. Historical drafts, cluster launchers, logs, cached features, trained weights, and unrelated experiments are excluded. 
 
 ## Overview and results
 
